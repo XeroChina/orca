@@ -11,6 +11,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutHintList } from './AppearanceShortcutHintList'
 import { AppFontFamilyControl } from './fonts/AppFontFamilyControl'
+import { AppFontSizeControl } from './fonts/AppFontSizeControl'
 import { SettingsRow, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import {
   APPEARANCE_EDITOR_THEME_SETTING_ID,
@@ -280,6 +281,30 @@ export function AppearanceInterfaceSection({
               suggestions={fontSuggestions}
               updateSettings={updateSettings}
               onRequestSuggestions={onRequestFontSuggestions}
+            />
+          }
+        />
+      </SearchableSetting>
+
+      <SearchableSetting
+        title={t('settings.appearance.appFontSize.title', 'Interface font size')}
+        description={t(
+          'settings.appearance.appFontSize.description',
+          'Adjust the base text size of the interface (12px–24px).'
+        )}
+        keywords={['font size', 'text size', '文字大小', '字体大小', 'typography']}
+        forceVisible={forceVisiblePrimary}
+      >
+        <SettingsRow
+          label={t('settings.appearance.appFontSize.title', 'Interface font size')}
+          description={t(
+            'settings.appearance.appFontSize.description',
+            'Adjust the base text size of the interface (12px–24px).'
+          )}
+          control={
+            <AppFontSizeControl
+              value={settings.appFontSize}
+              updateSettings={updateSettings}
             />
           }
         />

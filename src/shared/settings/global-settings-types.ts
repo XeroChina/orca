@@ -75,6 +75,7 @@ export type GlobalSettings = GlobalSettingsBase & {
   leftSidebarTintOpacity?: number
   appIcon: AppIconId
   appFontFamily: string
+  appFontSize?: number
   editorAutoSave: boolean
   editorAutoSaveDelayMs: number
   editorMinimapEnabled: boolean

@@ -55,7 +55,6 @@ export function useDocumentAppearance(): void {
   usePluginAppThemeSync()
   useSplitDividerSetting()
   const appFontFamily = useAppStoreKey('settings', (settings) => settings?.appFontFamily)
-  const appFontSize = useAppStoreKey('settings', (settings) => settings?.appFontSize)
   const codeFontSmoothing = useAppStoreKey('settings', (settings) => settings?.codeFontSmoothing)
   const editorFontFamily = useAppStoreKey('settings', (settings) => settings?.editorFontFamily)
   usePluginIconThemeActivation(useAppStoreKey('settings', (settings) => settings?.pluginIconTheme))
@@ -170,15 +169,6 @@ export function useDocumentAppearance(): void {
       buildAppFontFamily(appFontFamily)
     )
   }, [appFontFamily])
-
-  useEffect(() => {
-    if (typeof appFontSize === 'number' && Number.isFinite(appFontSize) && appFontSize !== 16) {
-      const clamped = Math.max(12, Math.min(24, Math.round(appFontSize)))
-      document.documentElement.style.fontSize = `${clamped}px`
-    } else {
-      document.documentElement.style.removeProperty('font-size')
-    }
-  }, [appFontSize])
 
   useEffect(() => {
     applyMarkdownCodeFontFamily(editorFontFamily)

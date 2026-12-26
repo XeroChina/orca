@@ -6,7 +6,6 @@ import { updaterCodedMessage } from '../../../shared/updater/updater-failure-cop
 import type { ReleaseBuildListOptions } from '../releases/updater-release-build-cache'
 import {
   managesUpdates,
-  requiredMinimumVersion,
   sameTeamUpdatePolicy,
   type TeamUpdatePolicy
 } from '../releases/updater-release-policy'
@@ -78,22 +77,8 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
   }
 
   applyAutomaticUpdatesSetting(): void {
-    if (!this.areBackgroundUpdateChecksEnabled()) {
-      this.clearAutomaticUpdateTimers()
-      this.cancelInFlightBackgroundUpdateCheck()
-      return
-    }
-    if (this.autoUpdaterInitialized) {
-      this.armAutomaticUpdateSchedules()
-    }
-    if (!this.isAutomaticDownloadAndInstallEnabled()) {
-      return
-    }
-    if (this.currentStatus.state === 'downloaded' && !this.currentStatus.installing) {
-      this.publishDownloadStatus(this.currentStatus)
-    } else {
-      this.downloadAvailableUpdateAutomatically()
-    }
+    this.clearAutomaticUpdateTimers()
+    this.cancelInFlightBackgroundUpdateCheck()
   }
 
   override quitAndInstall(
@@ -322,11 +307,6 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
       }
     })
 
-    this.startAutomaticUpdateMonitors({
-      lastUpdateCheckAt: opts?.getLastUpdateCheckAt?.() ?? null,
-      forceImmediate: Boolean(
-        previousPolicy?.forceUpdates || requiredMinimumVersion(previousPolicy, app.getVersion())
-      )
-    })
+    // Portable/custom build: automatic background update checks are disabled; manual checkForUpdatesFromMenu() remains active.
   }
 }

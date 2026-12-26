@@ -8,7 +8,7 @@ import {
   desktopOrcaEntryTraceInput
 } from '../agent-hooks/installation/orca-root-trace'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { getVersionManagerBinPaths } from '../codex-cli/command'
 import { isWindowsAppendOnlySeedDir } from '../../shared/shell/command-resolution/windows-append-only-seed-dirs'
 import { applyWindowsAppPath } from '../pty/environment/windows-app-path'
@@ -207,6 +207,21 @@ export function patchPackagedProcessPath(): void {
   applyWindowsAppPath(process.env, next, { lowPrioritySegments: append })
 }
 
+function resolvePortableRootDir(): string | null {
+  if (!app.isPackaged) {
+    return null
+  }
+  const exeDir = dirname(process.execPath)
+  const parentDir = resolve(exeDir, '..')
+  if (existsSync(join(parentDir, 'portable'))) {
+    return parentDir
+  }
+  if (existsSync(join(exeDir, 'portable'))) {
+    return exeDir
+  }
+  return null
+}
+
 export function configureDevUserDataPath(isDev: boolean): void {
   const e2eConfig = getMainE2EConfig()
   if (e2eConfig.userDataDir) {
@@ -225,6 +240,21 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
+    const portableRoot = resolvePortableRootDir()
+    if (portableRoot) {
+      const dataDir = join(portableRoot, 'Data')
+      const logsDir = join(dataDir, 'logs')
+      const crashDumpsDir = join(dataDir, 'crashDumps')
+      mkdirSync(dataDir, { recursive: true })
+      mkdirSync(logsDir, { recursive: true })
+      mkdirSync(crashDumpsDir, { recursive: true })
+      app.setPath('userData', dataDir)
+      app.setPath('sessionData', dataDir)
+      app.setPath('logs', logsDir)
+      app.setPath('crashDumps', crashDumpsDir)
+      process.env.ORCA_PORTABLE = '1'
+      process.env.ORCA_PORTABLE_ROOT = portableRoot
+    }
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH

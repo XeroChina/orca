@@ -113,6 +113,10 @@ function userDataProfileKey(userDataPath: string): string {
 /** This profile's mirror root; the only tree its prune may reclaim. */
 export function getDaemonHostRootDir(): string {
   const userDataPath = getAppEnvironment().getPath('userData')
+  // Portable builds keep every runtime file under their own portable Data directory.
+  if (process.env.ORCA_PORTABLE === '1') {
+    return join(userDataPath, HOST_SUBDIR)
+  }
   const localAppData = process.env.LOCALAPPDATA
   if (typeof localAppData === 'string' && localAppData.length > 0) {
     return join(

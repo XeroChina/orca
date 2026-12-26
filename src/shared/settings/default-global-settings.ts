@@ -51,6 +51,9 @@ export function buildDefaultSettings(args: {
     branchPrefixCustom: '',
     jiraIssueKeyCasing: 'lowercase',
     theme: 'system',
+    automaticUpdateMode: 'off',
+    automaticUpdates: false,
+    checkAgentCliUpdates: false,
     pluginAppTheme: null,
     pluginAppThemeLight: null,
     pluginAppThemeDark: null,
@@ -134,7 +137,7 @@ export function buildDefaultSettings(args: {
     // Why: xterm's default; turning it off keeps a scrolled-up reading position while typing.
     terminalScrollOnUserInput: true,
     windowBackgroundBlur: false,
-    reduceVisualEffects: false,
+    reduceVisualEffects: true,
     minimizeToTrayOnClose: false,
     // Why: default-on everywhere so it round-trips across platforms; only darwin acts on it.
     showMenuBarIcon: true,

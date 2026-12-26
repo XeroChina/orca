@@ -160,6 +160,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       cmd: 'reasonix',
       searchAliases: ['deepseek'],
       homepageUrl: 'https://github.com/esengine/DeepSeek-Reasonix'
+    },
+    {
+      id: 'atomcode',
+      label: translate('auto.lib.agent.catalog.atomcode_label', 'AtomCode'),
+      cmd: 'atomcode',
+      searchAliases: ['atomgit', 'atom'],
+      homepageUrl: 'https://atomcode.atomgit.com/docs/zh/index.html'
     }
   ]
 }

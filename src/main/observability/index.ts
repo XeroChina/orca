@@ -67,6 +67,14 @@ export function resolveObservabilityConsent(): ObservabilityConsent {
   const diagnosticsDisabled = envOn('ORCA_DIAGNOSTICS_DISABLED')
   const ci = inCI()
 
+  // Portable builds skip local trace files and diagnostic uploads unless explicitly enabled.
+  if (process.env.ORCA_PORTABLE === '1' && !envOn('ORCA_ENABLE_TRACE')) {
+    return {
+      localFileEnabled: false,
+      bundleEnabled: false,
+      disabledReason: 'orca_diagnostics_disabled'
+    }
+  }
   if (ci) {
     return {
       localFileEnabled: false,

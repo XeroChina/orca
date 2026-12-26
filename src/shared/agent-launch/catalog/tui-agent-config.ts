@@ -352,6 +352,11 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     detectCmd: 'atomcode',
     // Why: `atomcode -p` is headless (non-interactive), so launch the bare TUI and inject prompt via stdin.
     promptInjectionMode: 'stdin-after-start'
+  },
+  doubao: {
+    detectCmd: 'doubao',
+    // Why: `doubao -p` is a headless one-shot, so launch the bare TUI and inject prompt via stdin.
+    promptInjectionMode: 'stdin-after-start'
   }
 }
 

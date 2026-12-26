@@ -53,7 +53,8 @@ const TUI_AGENT_KIND_BY_AGENT = {
   dsh: 'dsh',
   reasonix: 'reasonix',
   jcode: 'jcode',
-  atomcode: 'atomcode'
+  atomcode: 'atomcode',
+  doubao: 'doubao'
 } satisfies Record<TuiAgent, ConcreteAgentKind>
 
 // Persisted settings/IPC may contain unknown strings despite the exhaustive type; retain telemetry with other.

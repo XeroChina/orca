@@ -10,7 +10,9 @@ export const AUTO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
   // Why: Cursor's server classifier runs safe tool calls and asks for the rest; its ACP server has no such mode.
   cursor: '--auto-review',
   // Why: agy --mode auto approves safe actions and asks on risky ones; ACP chats keep their own modes.
-  antigravity: '--mode auto'
+  antigravity: '--mode auto',
+  // Why: Doubao's ask_risky mode approves routine work and still asks before risky commands.
+  doubao: '--permission-mode ask_risky'
 }
 
 export const YOLO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
@@ -47,7 +49,8 @@ export const YOLO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
   ante: '--yolo',
   trae: '--yolo',
   droid: '--auto high',
-  atomcode: '--dangerously-skip-permissions'
+  atomcode: '--dangerously-skip-permissions',
+  doubao: '--dangerously-bypass-approvals-and-sandbox'
 }
 
 export const YOLO_TUI_AGENT_ENV: Partial<Record<TuiAgent, Record<string, string>>> = {

@@ -167,6 +167,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       cmd: 'atomcode',
       searchAliases: ['atomgit', 'atom'],
       homepageUrl: 'https://atomcode.atomgit.com/docs/zh/index.html'
+    },
+    {
+      id: 'doubao',
+      label: translate('auto.lib.agent.catalog.doubao_label', 'Doubao'),
+      cmd: 'doubao',
+      searchAliases: ['豆包', 'doubaocli', 'bytedance'],
+      homepageUrl: 'https://www.doubao.com'
     }
   ]
 }

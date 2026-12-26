@@ -47,3 +47,4 @@ export type TuiAgent =
   | 'reasonix' // Reasonix (DeepSeek-native, `reasonix` CLI)
   | 'jcode'
   | 'atomcode' // AtomCode (AtomGit CLI)
+  | 'doubao' // Doubao CLI (豆包 CLI)

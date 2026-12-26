@@ -148,7 +148,8 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     loginEnv: { AGY_CLI_DISABLE_AUTO_UPDATE: 'true' },
     installCommand: 'curl -fsSL https://antigravity.google/cli/install.sh | bash',
     windowsInstallScript: 'https://antigravity.google/cli/install.ps1'
-  }
+  },
+  { agent: 'doubao', loginCommand: ['doubao', 'login'] }
 ] as const
 
 export function agentSessionSetupFor(agent: string | undefined) {

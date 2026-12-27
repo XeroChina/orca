@@ -29,13 +29,5 @@ export const EXTRA_FULL_ACCESS_FORMS: Partial<Record<TuiAgent, readonly FullAcce
   devin: [['--permission-mode', 'dangerous']],
   kiro: [['-a']],
   crush: [['-y']],
-  'mistral-vibe': [['--yolo'], ['--auto-approve'], ['--approval-policy', 'auto-approve']],
-  atomcode: [['--dangerously-skip-permissions'], ['-y']],
-  doubao: [
-    ['--dangerously-bypass-approvals-and-sandbox'],
-    ['--permission-mode', 'always_allow'],
-    ['--permission-mode', 'bypass_permissions'],
-    ['-y'],
-    ['--yolo']
-  ]
+  'mistral-vibe': [['--yolo'], ['--auto-approve'], ['--approval-policy', 'auto-approve']]
 }

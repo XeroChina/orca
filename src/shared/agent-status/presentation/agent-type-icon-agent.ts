@@ -50,10 +50,7 @@ const ICONABLE_AGENT_TYPES: Record<TerminalAgent, true> = {
   dsh: true,
   dsb: true,
   reasonix: true,
-  jcode: true,
-  atomcode: true,
-  doubao: true,
-  aipy: true
+  jcode: true
 }
 
 // Why: return null (not a 'claude' fallback) for unknown so Codex panes don't flash the Claude icon before the hook fires.

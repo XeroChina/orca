@@ -32,9 +32,6 @@ import dshUrl from '../../../../../shared/agent-icons/dsh.png?url'
 import reasonixUrl from '../../../../../shared/agent-icons/reasonix.png?url'
 import jcodeUrl from '../../../../../shared/agent-icons/jcode.png?url'
 import codebuddyUrl from '../../../../../shared/agent-icons/codebuddy.png?url'
-import atomcodeUrl from '../../../../../shared/agent-icons/atomcode.png?url'
-import doubaoUrl from '../../../../../shared/agent-icons/doubao.png?url'
-import aipyUrl from '../../../../../shared/agent-icons/aipy.png?url'
 
 // Bundle favicons for offline/Google-blocked regions (#8451); shared/agent-icons also supplies mobile-agent-icon-assets.ts.
 export const AGENT_FAVICON_ASSETS: Partial<Record<TuiAgent, string>> = {
@@ -71,8 +68,5 @@ export const AGENT_FAVICON_ASSETS: Partial<Record<TuiAgent, string>> = {
   zcode: zcodeUrl,
   openclaw: openclawUrl,
   jcode: jcodeUrl,
-  codebuddy: codebuddyUrl,
-  atomcode: atomcodeUrl,
-  doubao: doubaoUrl,
-  aipy: aipyUrl
+  codebuddy: codebuddyUrl
 }

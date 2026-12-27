@@ -160,27 +160,6 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       cmd: 'reasonix',
       searchAliases: ['deepseek'],
       homepageUrl: 'https://github.com/esengine/DeepSeek-Reasonix'
-    },
-    {
-      id: 'atomcode',
-      label: translate('auto.lib.agent.catalog.atomcode_label', 'AtomCode'),
-      cmd: 'atomcode',
-      searchAliases: ['atomgit', 'atom'],
-      homepageUrl: 'https://atomcode.atomgit.com/docs/zh/index.html'
-    },
-    {
-      id: 'doubao',
-      label: translate('auto.lib.agent.catalog.doubao_label', 'Doubao'),
-      cmd: 'doubao',
-      searchAliases: ['豆包', 'doubaocli', 'bytedance'],
-      homepageUrl: 'https://www.doubao.com'
-    },
-    {
-      id: 'aipy',
-      label: translate('auto.lib.agent.catalog.aipy_label', 'AiPy'),
-      cmd: 'aipy',
-      searchAliases: ['aipyapp', 'aipython'],
-      homepageUrl: 'https://www.aipy.app'
     }
   ]
 }

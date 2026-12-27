@@ -265,12 +265,15 @@ export function beginDesktopCoreShutdown(
     runtime?.closeNotificationDismissals()
   )
   // Normal quits preserve the detached daemon for warm reattach.
+  // Portable builds shut the daemon down on exit so no background processes lock Data\daemon-host.
   // Chat agents handed to the daemon need their detach to arrive before the client goes.
+  const shouldShutdownDaemon =
+    native.isDevParentShutdown() || process.env.ORCA_PORTABLE === '1'
   const daemonTeardown = Promise.all([
     removalQuiescence,
     providerRelayDetachesSettled(structuredAgentSessionShutdown)
   ]).then(() =>
-    native.isDevParentShutdown() ? daemon.shutdownDaemon() : daemon.disconnectDaemon()
+    shouldShutdownDaemon ? daemon.shutdownDaemon() : daemon.disconnectDaemon()
   )
   return [
     { name: 'worktree-removals', promise: removalShutdown },

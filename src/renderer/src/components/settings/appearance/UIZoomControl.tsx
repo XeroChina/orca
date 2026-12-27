@@ -4,25 +4,26 @@ import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { applyUIZoom } from '@/app-shell/chrome/ui-zoom'
 import { subscribeTerminalZoom } from '@/app-shell/chrome/zoom-dispatch'
 import {
-  UI_ZOOM_STEP as ZOOM_STEP,
-  UI_ZOOM_MIN as ZOOM_MIN,
-  UI_ZOOM_MAX as ZOOM_MAX,
+  clampUIZoomLevel,
+  stepUIZoomLevel,
+  UI_ZOOM_PERCENT_MAX,
+  UI_ZOOM_PERCENT_MIN,
   zoomLevelToPercent
 } from '../../../../../shared/app-lifecycle/windows/ui-zoom-level'
 import { useTranslate } from '@/i18n/use-translate'
 
 export function UIZoomControl(): React.JSX.Element {
   const t = useTranslate()
-  const [zoomLevel, setZoomLevel] = useState(() => window.api.ui.getZoomLevel())
+  const [zoomLevel, setZoomLevel] = useState(() => clampUIZoomLevel(window.api.ui.getZoomLevel()))
 
   useEffect(() => {
     return subscribeTerminalZoom(() => {
-      setZoomLevel(window.api.ui.getZoomLevel())
+      setZoomLevel(clampUIZoomLevel(window.api.ui.getZoomLevel()))
     })
   }, [])
 
   const applyZoom = useCallback((level: number) => {
-    const clamped = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, level))
+    const clamped = clampUIZoomLevel(level)
     applyUIZoom(clamped)
     setZoomLevel(clamped)
     window.api.ui.set({ uiZoomLevel: clamped })
@@ -35,8 +36,8 @@ export function UIZoomControl(): React.JSX.Element {
       <Button
         variant="outline"
         size="icon-sm"
-        onClick={() => applyZoom(zoomLevel - ZOOM_STEP)}
-        disabled={zoomLevel <= ZOOM_MIN}
+        onClick={() => applyZoom(stepUIZoomLevel(zoomLevel, 'out'))}
+        disabled={percent <= UI_ZOOM_PERCENT_MIN}
         aria-label={t('settings.appearance.uiZoom.zoomOut', 'Zoom out')}
       >
         <Minus className="size-3" />
@@ -45,8 +46,8 @@ export function UIZoomControl(): React.JSX.Element {
       <Button
         variant="outline"
         size="icon-sm"
-        onClick={() => applyZoom(zoomLevel + ZOOM_STEP)}
-        disabled={zoomLevel >= ZOOM_MAX}
+        onClick={() => applyZoom(stepUIZoomLevel(zoomLevel, 'in'))}
+        disabled={percent >= UI_ZOOM_PERCENT_MAX}
         aria-label={t('settings.appearance.uiZoom.zoomIn', 'Zoom in')}
       >
         <Plus className="size-3" />
@@ -55,7 +56,7 @@ export function UIZoomControl(): React.JSX.Element {
         variant="outline"
         size="sm"
         onClick={() => applyZoom(0)}
-        disabled={zoomLevel === 0}
+        disabled={percent === 100}
         className="ml-1 gap-1.5"
       >
         <RotateCcw className="size-3" />

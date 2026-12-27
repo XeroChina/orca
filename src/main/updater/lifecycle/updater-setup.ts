@@ -5,7 +5,6 @@ import { updaterCodedMessage } from '../../../shared/updater/updater-failure-cop
 import type { ReleaseBuildListOptions } from '../releases/updater-release-build-cache'
 import {
   managesUpdates,
-  requiredMinimumVersion,
   sameTeamUpdatePolicy
 } from '../releases/updater-release-policy'
 import type {
@@ -79,23 +78,9 @@ export class UpdaterSetup {
   }
 
   applyAutomaticUpdatesSetting(): void {
-    const { settings, status, schedule, results, monitors, downloads } = this.updater
-    if (!settings.areBackgroundChecksEnabled()) {
-      schedule.clear()
-      results.cancelBackgroundCheck()
-      return
-    }
-    if (this.isInitialized) {
-      monitors.arm()
-    }
-    if (!settings.isAutomaticDownloadAndInstallEnabled()) {
-      return
-    }
-    if (status.current.state === 'downloaded' && !status.current.installing) {
-      downloads.publishProgress(status.current)
-    } else {
-      downloads.downloadOfferAutomatically()
-    }
+    // Portable/custom build: automatic update checks and downloads stay off; manual checks remain available.
+    this.updater.schedule.clear()
+    this.updater.results.cancelBackgroundCheck()
   }
 
   quitAndInstall(
@@ -283,11 +268,6 @@ export class UpdaterSetup {
 
     registerAutoUpdaterHandlers(createUpdaterHandlerContext(autoUpdater, this.updater))
 
-    monitors.start({
-      lastUpdateCheckAt: opts?.getLastUpdateCheckAt?.() ?? null,
-      forceImmediate: Boolean(
-        previousPolicy?.forceUpdates || requiredMinimumVersion(previousPolicy, app.getVersion())
-      )
-    })
+// Portable/custom build: automatic background update checks are disabled; manual checkForUpdatesFromMenu() remains active.
   }
 }

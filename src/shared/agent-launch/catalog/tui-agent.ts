@@ -48,3 +48,4 @@ export type TuiAgent =
   | 'jcode'
   | 'atomcode' // AtomCode (AtomGit CLI)
   | 'doubao' // Doubao CLI (豆包 CLI)
+  | 'aipy' // AiPy CLI (aipyapp)

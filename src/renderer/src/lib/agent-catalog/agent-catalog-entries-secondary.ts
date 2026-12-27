@@ -174,6 +174,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       cmd: 'doubao',
       searchAliases: ['豆包', 'doubaocli', 'bytedance'],
       homepageUrl: 'https://www.doubao.com'
+    },
+    {
+      id: 'aipy',
+      label: translate('auto.lib.agent.catalog.aipy_label', 'AiPy'),
+      cmd: 'aipy',
+      searchAliases: ['aipyapp', 'aipython'],
+      homepageUrl: 'https://www.aipy.app'
     }
   ]
 }

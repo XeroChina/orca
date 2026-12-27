@@ -2,6 +2,7 @@ import { DSH_LAUNCH_OPTION_CATALOG } from './catalog-providers/agent-session-opt
 import { OPENCODE_LAUNCH_OPTION_CATALOG } from './catalog-providers/agent-session-option-catalog-opencode'
 import { CODEBUDDY_SESSION_OPTION_CATALOG } from './catalog-providers/agent-session-option-catalog-codebuddy'
 import { DOUBAO_SESSION_OPTION_CATALOG } from './catalog-providers/agent-session-option-catalog-doubao'
+import { AIPY_SESSION_OPTION_CATALOG } from './catalog-providers/agent-session-option-catalog-aipy'
 import { COPILOT_LAUNCH_OPTION_CATALOG } from './catalog-providers/agent-session-option-catalog-copilot'
 import type { AgentType } from '../../agent-status/contracts/agent-status-types'
 import { ANTIGRAVITY_SESSION_OPTION_CATALOG } from './catalog-providers/agent-session-option-catalog-antigravity'
@@ -31,6 +32,7 @@ const CATALOGS: AgentSessionOptionCatalogMap = {
   claude: CLAUDE_SESSION_OPTION_CATALOG,
   codebuddy: CODEBUDDY_SESSION_OPTION_CATALOG,
   doubao: DOUBAO_SESSION_OPTION_CATALOG,
+  aipy: AIPY_SESSION_OPTION_CATALOG,
   codex: CODEX_SESSION_OPTION_CATALOG,
   gemini: GEMINI_SESSION_OPTION_CATALOG,
   cursor: CURSOR_SESSION_OPTION_CATALOG,

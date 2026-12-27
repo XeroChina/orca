@@ -166,7 +166,9 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
   // Orca knows no Qoder CN skill folders yet; live sessions report their own commands.
   'qoder-cn': null,
   // Doubao's ACP reports its own commands and skills; resting chats scan no Doubao folders yet.
-  doubao: null
+  doubao: null,
+  // The AiPy bridge reports its own ACP commands and skills; resting chats scan no folders.
+  aipy: null
 }
 
 /** Whether `skill` under `source` reaches `profile`'s agent: shared roots unless the profile sets

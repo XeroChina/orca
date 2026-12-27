@@ -37,5 +37,6 @@ export const TUI_AGENT_FAVICON_DOMAINS: Partial<Record<TuiAgent, string>> = {
   reasonix: 'reasonix.homes',
   jcode: 'jcode.sh',
   atomcode: 'atomcode.atomgit.com',
-  doubao: 'www.doubao.com'
+  doubao: 'www.doubao.com',
+  aipy: 'www.aipy.app'
 }

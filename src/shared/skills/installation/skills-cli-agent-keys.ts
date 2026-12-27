@@ -55,5 +55,6 @@ export const SKILLS_CLI_AGENT_KEY_BY_TUI_AGENT = {
   reasonix: null,
   jcode: null,
   atomcode: null,
-  doubao: null
+  doubao: null,
+  aipy: null
 } satisfies Record<TuiAgent, string | null>

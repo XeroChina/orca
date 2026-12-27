@@ -357,6 +357,11 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     detectCmd: 'doubao',
     // Why: `doubao -p` is a headless one-shot, so launch the bare TUI and inject prompt via stdin.
     promptInjectionMode: 'stdin-after-start'
+  },
+  aipy: {
+    detectCmd: 'aipy',
+    launchCmd: 'aipy python',
+    promptInjectionMode: 'stdin-after-start'
   }
 }
 

@@ -44,5 +44,6 @@ export const MOBILE_AGENT_ICON_ASSETS: Partial<Record<TuiAgent, ImageSourcePropT
   reasonix: 40,
   'minimax-code': 41,
   atomcode: 42,
-  doubao: 43
+  doubao: 43,
+  aipy: 44
 }

@@ -50,7 +50,8 @@ export const TUI_AGENT_DISPLAY_NAMES: Record<TuiAgent, string> = {
   grok: 'Grok',
   jcode: 'Jcode',
   atomcode: 'AtomCode',
-  doubao: 'Doubao'
+  doubao: 'Doubao',
+  aipy: 'AiPy'
 }
 
 /** Derive the exhaustive list here so shared modules need no renderer import. */

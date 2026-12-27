@@ -59,7 +59,8 @@ export const NATIVE_CHAT_AGENTS = [
   'muse',
   'dsh',
   'qoder-cn',
-  'doubao'
+  'doubao',
+  'aipy'
 ] as const
 
 export type NativeChatAgent = (typeof NATIVE_CHAT_AGENTS)[number]
@@ -102,7 +103,9 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   dsh: ACP_CHAT_PERMISSION_MODES,
   'qoder-cn': ACP_CHAT_PERMISSION_MODES,
   // Doubao's own modes: Auto approves routine work and still asks before risky commands; Accept Edits maps to Auto.
-  doubao: CLAUDE_CHAT_PERMISSION_MODES
+  doubao: CLAUDE_CHAT_PERMISSION_MODES,
+  // The AiPy bridge advertises no session modes; keep generic ACP Ask / Full access handling.
+  aipy: ACP_CHAT_PERMISSION_MODES
 }
 
 // Built once so a caller comparing supports by identity sees one per agent, as with the full table.

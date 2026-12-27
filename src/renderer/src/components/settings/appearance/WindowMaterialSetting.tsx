@@ -60,7 +60,7 @@ function windowMaterialHint(
   if (windowMaterialPreference(settings, host.platform) === 'off') {
     return description
   }
-  if (settings.reduceVisualEffects === true || readPrefersReducedTransparency()) {
+  if (settings.reduceVisualEffects !== false || readPrefersReducedTransparency()) {
     return t(
       'settings.windowMaterial.reducedEffects',
       'Off while Reduce Visual Effects or the system Reduce Transparency setting is on.'

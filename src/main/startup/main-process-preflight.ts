@@ -4,6 +4,7 @@ import { app } from 'electron'
 import os from 'node:os'
 import { join } from 'node:path'
 import { maybeRedirectCliLaunch } from './cli-launch/cli-launch-redirect'
+import { applyClaudeGitBashPathEnv } from '../claude/configuration/claude-git-bash-env'
 import { runProfileStateRecoveryPreflight } from './profile-startup/profile-state-recovery-preflight'
 import { argvRequestsServeMode, normalizeServeModeArgv } from './serve-launch/serve-mode-argv'
 import {
@@ -176,6 +177,8 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
     state.isServeMode ? 'unsupported-headless-serve' : 'interactive'
   )
   patchPackagedProcessPath()
+  // Claude Code does not recognize Scoop's bash shim on its own; share Orca's Git Bash path.
+  applyClaudeGitBashPathEnv(process.env)
   // The synchronous seed covers early IPC; packaged login-shell hydration adds rc PATH later.
   if (app.isPackaged && process.platform !== 'win32') {
     void import('../shell-environment/hydrate-shell-path').then(

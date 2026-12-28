@@ -21,6 +21,7 @@ import {
   inheritWindowsDiscoveryPath,
   readWindowsDiscoveryPath
 } from '../../../pty/environment/windows-app-path'
+import { withClaudeGitBashPathEnv } from '../../configuration/claude-git-bash-env'
 
 function cloneDefinedEnv(env: NodeJS.ProcessEnv | Record<string, string>): Record<string, string> {
   const next: Record<string, string> = {}
@@ -110,7 +111,9 @@ export function claudeChildEnv(
 ): Record<string, string> {
   const inherited = withoutInheritedClaudeConfigDir(sources.inheritedEnv, process.platform)
   stripInheritedAgentSessionEnv(inherited)
-  const env = decorateEnv(overlayEnvironmentVariables(inherited, sources.overlay, process.platform))
+  const env = withClaudeGitBashPathEnv(
+    decorateEnv(overlayEnvironmentVariables(inherited, sources.overlay, process.platform))
+  )
   return runtimeOnPath
     ? withCliRuntimeOnPath(sources.command, env, { platform: process.platform })
     : env
@@ -124,7 +127,9 @@ export async function claudeChildEnvAsync(
 ): Promise<Record<string, string>> {
   const inherited = withoutInheritedClaudeConfigDir(sources.inheritedEnv, process.platform)
   stripInheritedAgentSessionEnv(inherited)
-  const env = decorateEnv(overlayEnvironmentVariables(inherited, sources.overlay, process.platform))
+  const env = withClaudeGitBashPathEnv(
+    decorateEnv(overlayEnvironmentVariables(inherited, sources.overlay, process.platform))
+  )
   return runtimeOnPath
     ? withCliRuntimeOnPathAsync(sources.command, env, {
         platform: process.platform,

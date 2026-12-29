@@ -102,6 +102,10 @@ export class UpdaterSetup {
     this.updater.quitTimeInstall.applyTeamPolicy()
   }
 
+  recordInstallOnQuit(): Promise<void> {
+    return this.updater.quitTimeInstall.recordInstallOnQuit()
+  }
+
   isQuittingForUpdate(): boolean {
     return this.updater.handoff.isQuittingForUpdate
   }
@@ -268,6 +272,7 @@ export class UpdaterSetup {
 
     registerAutoUpdaterHandlers(createUpdaterHandlerContext(autoUpdater, this.updater))
 
-// Portable/custom build: automatic background update checks are disabled; manual checkForUpdatesFromMenu() remains active.
+    // Portable/custom build: automatic background update checks are disabled;
+    // manual checkForUpdatesFromMenu() remains active.
   }
 }

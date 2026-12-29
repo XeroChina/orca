@@ -66,7 +66,9 @@ export class UpdaterSettings {
   }
 
   areBackgroundChecksEnabled(): boolean {
-    return this.effectiveMode() !== 'off'
+    // Portable/custom build: never check for updates automatically (startup, timer, wake/focus, nudges, or team policy).
+    // Manual checks from the settings page or menu remain available.
+    return false
   }
 
   isAutomaticDownloadAndInstallEnabled(): boolean {

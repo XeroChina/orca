@@ -272,6 +272,7 @@ export class UpdaterSetup {
 
     registerAutoUpdaterHandlers(createUpdaterHandlerContext(autoUpdater, this.updater))
 
-// Portable/custom build: automatic background update checks are disabled; manual checkForUpdatesFromMenu() remains active.
+    // Portable/custom build: automatic background update checks are disabled;
+    // manual checkForUpdatesFromMenu() remains active.
   }
 }

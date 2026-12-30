@@ -13,6 +13,23 @@ import { join, resolve } from 'node:path'
 
 const KEEP_LOCALES = new Set(['en-us.pak', 'zh-cn.pak'])
 
+function assertCoreFiles(stagingDir, programDir) {
+  const required = [
+    join(stagingDir, 'orca.exe'),
+    join(stagingDir, 'portable'),
+    join(programDir, 'Orca.exe'),
+    join(programDir, 'resources', 'app.asar'),
+    join(programDir, 'locales', 'en-US.pak'),
+    join(programDir, 'locales', 'zh-CN.pak'),
+    join(programDir, 'resources', 'app.asar.unpacked', 'out', 'renderer', 'index.html'),
+    join(programDir, 'resources', 'app.asar.unpacked', 'out', 'mobile-web', 'index.html')
+  ]
+  const missing = required.filter((file) => !existsSync(file))
+  if (missing.length > 0) {
+    throw new Error(`Portable package is missing core files:\n${missing.join('\n')}`)
+  }
+}
+
 function parseArg(flag, defaultValue) {
   const index = process.argv.indexOf(flag)
   if (index === -1 || index + 1 >= process.argv.length) {
@@ -29,16 +46,17 @@ function formatBytes(bytes) {
 
 function pruneLocales(localesDir) {
   if (!existsSync(localesDir)) {
-    console.warn(`[portable] locales directory not found: ${localesDir}`)
-    return { removedCount: 0, savedBytes: 0 }
+    throw new Error(`locales directory not found: ${localesDir}`)
   }
   let removedCount = 0
   let savedBytes = 0
+  const kept = new Set()
   for (const entry of readdirSync(localesDir)) {
     if (!entry.toLowerCase().endsWith('.pak')) {
       continue
     }
     if (KEEP_LOCALES.has(entry.toLowerCase())) {
+      kept.add(entry.toLowerCase())
       continue
     }
     const fullPath = join(localesDir, entry)
@@ -48,6 +66,11 @@ function pruneLocales(localesDir) {
       removedCount += 1
     } catch (error) {
       console.warn(`[portable] Failed to remove locale ${fullPath}:`, error)
+    }
+  }
+  for (const expected of KEEP_LOCALES) {
+    if (!kept.has(expected)) {
+      console.warn(`[portable] Expected locale pak was not found: ${expected}`)
     }
   }
   return { removedCount, savedBytes }
@@ -66,7 +89,7 @@ function pruneRedundantFiles(rootDir) {
         continue
       }
       const lower = entry.name.toLowerCase()
-      if (lower === 'licenses.chromium.html' || lower.endsWith('.pdb')) {
+      if (lower === 'licenses.chromium.html' || lower.endsWith('.pdb') || lower.endsWith('.map')) {
         try {
           savedBytes += statSync(fullPath).size
           rmSync(fullPath, { force: true })
@@ -158,6 +181,7 @@ function main() {
 
   cpSync(launcherPath, join(stagingDir, 'orca.exe'))
   writeFileSync(join(stagingDir, 'portable'), '')
+  assertCoreFiles(stagingDir, programDir)
 
   createZip(stagingDir, outputZip)
 

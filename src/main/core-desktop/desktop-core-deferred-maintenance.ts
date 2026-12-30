@@ -33,6 +33,7 @@ export function registerDeferredDesktopCoreServices(
   })
   registerWorkspaceCleanupRunnerLoader(runtime, cleanupRunner.ensure)
 
+  const starNagDisabled = process.env.ORCA_PORTABLE === '1'
   const ensureStarNag = memoizeSuccessfulLoad(() =>
     Promise.all([import('../star-nag/service'), import('../star-nag/secondary-run-recorder')]).then(
       ([{ StarNagService }, { desktopStarNagWindows }]) => {
@@ -43,26 +44,34 @@ export function registerDeferredDesktopCoreServices(
       }
     )
   )
-  registerLazyIpcHandleGroup(STAR_NAG_IPC_CHANNELS, async (ipc) => {
-    const starNag = await ensureStarNag()
-    starNag.registerIpcHandlers(ipc)
-  })
+  if (!starNagDisabled) {
+    registerLazyIpcHandleGroup(STAR_NAG_IPC_CHANNELS, async (ipc) => {
+      const starNag = await ensureStarNag()
+      starNag.registerIpcHandlers(ipc)
+    })
+  }
 
   void providerMaintenanceReady.then(async () => {
     if (isQuitting()) {
       return
     }
-    const [{ scheduleStalePluginGitTempSweep }] = await Promise.all([
-      import('../plugins/installation/plugin-git-temp-sweep'),
-      cleanupRunner
-        .startAtLaunch()
-        .catch((error: unknown) =>
-          console.warn('[workspace-cleanup] deferred startup failed:', error)
-        ),
-      ensureStarNag().catch((error: unknown) =>
-        console.warn('[star-nag] deferred startup failed:', error)
-      )
-    ])
+    const tempSweepPromise = import('../plugins/installation/plugin-git-temp-sweep')
+    const cleanupPromise = cleanupRunner.startAtLaunch().catch((error: unknown) => {
+      console.warn('[workspace-cleanup] deferred startup failed:', error)
+    })
+    if (!starNagDisabled) {
+      await Promise.all([
+        tempSweepPromise,
+        cleanupPromise,
+        ensureStarNag().catch((error: unknown) => {
+          console.warn('[star-nag] deferred startup failed:', error)
+        })
+      ])
+    }
+    if (starNagDisabled) {
+      await Promise.all([tempSweepPromise, cleanupPromise])
+    }
+    const { scheduleStalePluginGitTempSweep } = await tempSweepPromise
     if (!isQuitting()) {
       scheduleStalePluginGitTempSweep()
     }

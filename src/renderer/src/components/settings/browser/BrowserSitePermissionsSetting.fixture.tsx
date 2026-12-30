@@ -123,11 +123,3 @@ function makeFixture(locale: SupportedUiLocale, width: number): ComponentFixture
 
 export const enNarrow = makeFixture('en', 320)
 export const enTypical = makeFixture('en', 784)
-export const frNarrow = makeFixture('fr', 320)
-export const frTypical = makeFixture('fr', 784)
-export const ruNarrow = makeFixture('ru', 320)
-export const ruTypical = makeFixture('ru', 784)
-export const jaNarrow = makeFixture('ja', 320)
-export const jaTypical = makeFixture('ja', 784)
-export const deNarrow = makeFixture('de', 320)
-export const ruDesktopCompactEdge = makeFixture('ru', 560)

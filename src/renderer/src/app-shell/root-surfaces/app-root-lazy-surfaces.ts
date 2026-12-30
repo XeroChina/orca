@@ -13,8 +13,6 @@ export const StatusBar = lazy(() =>
   import('../../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))
 )
 export const SetupGuideModal = lazy(() => import('../../components/setup-guide/SetupGuideModal'))
-export const FeatureWallModal = lazy(() => import('../../components/feature-wall/FeatureWallModal'))
-export const FeatureTipsModal = lazy(() => import('../../components/feature-tips/FeatureTipsModal'))
 const loadAddRepoDialog = () =>
   import('../../components/sidebar/project-admission/dialog/AddRepoDialog')
 

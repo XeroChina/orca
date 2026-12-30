@@ -82,9 +82,14 @@ export function localeCatalogScopePlugin(catalogDir, keep) {
 // The same catalogs as JSON for the host to serve one at a time, to shells that skip the chunks;
 // English is the page's inline fallback, so it has none.
 // `keep` scopes them like the chunks: the same page reads either.
+// Only English and Chinese ship in this edition; English stays inline.
+const SHIPPED_NON_EN_LOCALES = new Set(['zh'])
+
 export async function readLocaleCatalogs(directory, keep = null) {
   const names = (await readdir(directory))
-    .filter((name) => name.endsWith('.json') && name !== 'en.json')
+    .filter(
+      (name) => name.endsWith('.json') && SHIPPED_NON_EN_LOCALES.has(name.slice(0, -'.json'.length))
+    )
     .sort()
   return Promise.all(
     names.map(async (name) => {

@@ -108,6 +108,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
 
   const featureTourItem: Electron.MenuItemConstructorOptions = {
     label: translateMain('menu.exploreOrca', 'Explore Orca'),
+    visible: process.env.ORCA_PORTABLE !== '1',
     click: (_menuItem, window) => onOpenFeatureTour(window)
   }
 

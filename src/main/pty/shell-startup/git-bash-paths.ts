@@ -60,6 +60,15 @@ export function getGitBashCandidatePaths(env: NodeJS.ProcessEnv = process.env): 
   if (gitInstallRoot) {
     pushCandidate(candidates, seen, pathWin32.join(gitInstallRoot, 'bin', 'bash.exe'))
   }
+  // Honor Scoop's configured root even when its shims directory is absent from PATH.
+  for (const scoopRoot of [readEnv(env, ['SCOOP']), readEnv(env, ['SCOOP_GLOBAL'])]) {
+    if (!scoopRoot) {
+      continue
+    }
+    const scoopGitRoot = pathWin32.join(scoopRoot, 'apps', 'git', 'current')
+    pushCandidate(candidates, seen, pathWin32.join(scoopGitRoot, 'bin', 'bash.exe'))
+    pushCandidate(candidates, seen, pathWin32.join(scoopGitRoot, 'usr', 'bin', 'bash.exe'))
+  }
 
   const pathValue = readEnv(env, ['Path', 'PATH'])
   if (pathValue) {
@@ -82,6 +91,7 @@ export function getGitBashCandidatePaths(env: NodeJS.ProcessEnv = process.env): 
       } else if (basename === 'shims' && parentBasename === 'scoop') {
         const scoopGitRoot = pathWin32.join(parent, 'apps', 'git', 'current')
         pushCandidate(candidates, seen, pathWin32.join(scoopGitRoot, 'bin', 'bash.exe'))
+        pushCandidate(candidates, seen, pathWin32.join(scoopGitRoot, 'usr', 'bin', 'bash.exe'))
       } else if (basename === 'git' || basename === 'portablegit') {
         pushCandidate(candidates, seen, pathWin32.join(segment, 'bin', 'bash.exe'))
         pushCandidate(candidates, seen, pathWin32.join(segment, 'usr', 'bin', 'bash.exe'))

@@ -185,9 +185,8 @@ export function normalizeFeatureTipIds(value: unknown): FeatureTipSeenId[] {
 
 export function getCompletedFeatureTipIds(state: CompletedFeatureTipState): Set<FeatureTipId> {
   const completedIds = new Set<FeatureTipId>()
-  if (state.cliInstalled) {
-    completedIds.add('orca-cli')
-  }
+  // Why: Orca CLI install prompts are disabled, so the tip is always treated as completed.
+  completedIds.add('orca-cli')
   if (state.voiceDictationEnabled) {
     completedIds.add('voice-dictation')
   }

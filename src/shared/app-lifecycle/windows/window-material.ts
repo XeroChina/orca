@@ -70,7 +70,7 @@ export function resolveWindowMaterial(
   host: WindowMaterialHost,
   prefersReducedTransparency: boolean
 ): WindowMaterial {
-  if (!settings || settings.reduceVisualEffects === true || prefersReducedTransparency) {
+  if (!settings || settings.reduceVisualEffects !== false || prefersReducedTransparency) {
     return 'off'
   }
   const opacity = settings.terminalBackgroundOpacity

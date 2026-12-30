@@ -88,6 +88,7 @@ function configureJournalPragmas(db: Database.Database, stored: number): void {
     db.pragma('auto_vacuum = INCREMENTAL')
   }
   db.pragma('journal_mode = WAL')
+  db.pragma('wal_autocheckpoint = 2000')
   db.pragma('foreign_keys = ON')
   // WAL commits survive app crashes; OS crashes or power loss may roll back uncheckpointed commits.
   db.pragma(`synchronous = ${JOURNAL_SYNCHRONOUS}`)

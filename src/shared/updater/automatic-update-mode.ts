@@ -43,7 +43,7 @@ export function normalizeAutomaticUpdateMode(
 ): AutomaticUpdateMode {
   const explicitMode = isAutomaticUpdateMode(mode) ? mode : null
   if (!explicitMode) {
-    return legacyAutomaticUpdates === false ? 'notify' : 'auto'
+    return legacyAutomaticUpdates === true ? 'auto' : 'off'
   }
   if (
     typeof legacyAutomaticUpdates === 'boolean' &&

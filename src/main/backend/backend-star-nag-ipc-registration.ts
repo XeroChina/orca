@@ -8,6 +8,10 @@ export function registerBackendStarNag(
   { coreIpcHost, services, store, registerCleanup }: RegisterBackendIpcRowsOptions,
   windows: StarNagWindows
 ): () => void {
+  // Portable/custom build: the "star Orca" nudge stays off (desktop path is gated in deferred maintenance).
+  if (process.env.ORCA_PORTABLE === '1') {
+    return () => {}
+  }
   let disposed = false
   let service: StarNagService | undefined
   const ensure = memoizeSuccessfulLoad(async () => {

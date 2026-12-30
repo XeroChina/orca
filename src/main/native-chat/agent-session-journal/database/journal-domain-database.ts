@@ -206,6 +206,7 @@ export function openJournalDomainDatabase(
     db.pragma(`busy_timeout = ${JOURNAL_BUSY_TIMEOUT_MS}`)
     db.pragma('foreign_keys = ON')
     db.pragma('journal_mode = WAL')
+    db.pragma('wal_autocheckpoint = 2000')
     db.pragma('synchronous = NORMAL')
     db.pragma('checkpoint_fullfsync = ON')
     db.pragma(`journal_size_limit = ${JOURNAL_SIZE_LIMIT_BYTES}`)

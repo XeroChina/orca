@@ -54,7 +54,7 @@ export function AppearanceInterfaceAdvancedSettings({
 
       <ReduceVisualEffectsSetting
         entry={reduceVisualEffectsEntry}
-        enabled={settings.reduceVisualEffects === true}
+        enabled={settings.reduceVisualEffects !== false}
         updateSettings={updateSettings}
       />
 

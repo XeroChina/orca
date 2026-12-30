@@ -3,6 +3,7 @@ import { acceptedAgentStatuses } from '@/store/slices/agent-status/status-owners
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { stubBots } from '../../../../component-fixtures/fixture-bots'
 import { publishBots } from '@/lib/bot-catalog-snapshot'
+import { saveBotPins } from '../ordering/bot-pins'
 import { publishBotGroups } from '@/lib/bot-group-catalog-snapshot'
 import type { BotGroup } from '../../../../../../shared/bots/groups/bot-group'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
@@ -135,25 +136,7 @@ function localizedHeader(
 }
 
 export const chineseHeader = localizedHeader('zh')
-export const traditionalChineseHeader = localizedHeader('zh-Hant')
-export const germanHeader = localizedHeader('de')
-export const spanishHeader = localizedHeader('es')
-export const frenchHeader = localizedHeader('fr')
-export const japaneseHeader = localizedHeader('ja')
-export const koreanHeader = localizedHeader('ko')
-export const portugueseHeader = localizedHeader('pt')
-export const russianHeader = localizedHeader('ru')
-export const turkishHeader = localizedHeader('tr')
 export const chineseNormalHeader = localizedHeader('zh', 352)
-export const traditionalChineseNormalHeader = localizedHeader('zh-Hant', 352)
-export const germanNormalHeader = localizedHeader('de', 352)
-export const spanishNormalHeader = localizedHeader('es', 352)
-export const frenchNormalHeader = localizedHeader('fr', 352)
-export const japaneseNormalHeader = localizedHeader('ja', 352)
-export const koreanNormalHeader = localizedHeader('ko', 352)
-export const portugueseNormalHeader = localizedHeader('pt', 352)
-export const russianNormalHeader = localizedHeader('ru', 352)
-export const turkishNormalHeader = localizedHeader('tr', 352)
 export const chineseOneBotLabel = localizedHeader('zh', 252, BOTS.slice(0, 1), true)
 export const chineseOverflowBotLabel = localizedHeader('zh', 210, BOTS.slice(0, 6), true)
 
@@ -333,6 +316,31 @@ export const foldedUnreadManyNarrowHeader = defineFixture({
     )
   },
   setup: () => stubBots(MANY_BOTS)
+})
+
+/** Pins outlive a fixture, so these bots get ids no other fixture lists. */
+function stubPinnedBots(owners: readonly Bot[], pinned: readonly Bot[]) {
+  stubBots(owners.map((owner) => ({ ...owner, id: `pinned-${owner.id}` })))
+  saveBotPins(() => ({ keys: pinned.map(({ id }) => `local/pinned-${id}`), folded: false }))
+}
+
+/** Two quiet pins, in pin order, follow the bots that need you and lead the unread and working ones. */
+export const foldedPinnedHeader = defineFixture({
+  ...foldedHeader,
+  setup: () => stubPinnedBots(BOTS, [BOTS[6]!, BOTS[5]!])
+})
+
+/** The same pins with the list open, where they lead every other bot. */
+export const expandedPinned = defineFixture({
+  ...foldedPinnedHeader,
+  store: { ...foldedHeader.store, collapsedGroups: new Set() }
+})
+
+/** Bots that need you fill a narrow header first, so its edge counts them with ten quiet pins behind. */
+export const foldedManyPinnedNarrowHeader = defineFixture({
+  ...foldedManyNarrowHeader,
+  setup: () =>
+    stubPinnedBots(MANY_BOTS, MANY_BOTS.filter((_, index) => index % 2 === 0).slice(0, 10))
 })
 
 function SeededFolderList() {

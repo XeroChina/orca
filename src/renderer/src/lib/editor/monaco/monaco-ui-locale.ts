@@ -9,16 +9,7 @@ import { UI_LANGUAGE_SYSTEM } from '../../../../../shared/i18n/ui-language'
 // pack must be in place before the first Monaco module evaluates. Keys are the renderer's UI locales.
 // Monaco 0.55's pt-br pack has no translations yet, so Portuguese stays English until a Monaco upgrade ships them.
 export const MONACO_UI_LOCALE_PACKS: Record<string, () => Promise<unknown>> = {
-  zh: () => import('monaco-editor/esm/nls.messages.zh-cn.js'),
-  'zh-Hant': () => import('monaco-editor/esm/nls.messages.zh-tw.js'),
-  ko: () => import('monaco-editor/esm/nls.messages.ko.js'),
-  ja: () => import('monaco-editor/esm/nls.messages.ja.js'),
-  es: () => import('monaco-editor/esm/nls.messages.es.js'),
-  fr: () => import('monaco-editor/esm/nls.messages.fr.js'),
-  pt: () => import('monaco-editor/esm/nls.messages.pt-br.js'),
-  ru: () => import('monaco-editor/esm/nls.messages.ru.js'),
-  tr: () => import('monaco-editor/esm/nls.messages.tr.js'),
-  de: () => import('monaco-editor/esm/nls.messages.de.js')
+  zh: () => import('monaco-editor/esm/nls.messages.zh-cn.js')
 }
 
 // A local pack arrives in milliseconds; this leaves room for a web client fetching the largest pack from its server.

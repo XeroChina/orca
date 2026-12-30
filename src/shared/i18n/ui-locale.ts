@@ -1,18 +1,6 @@
 import { UI_LANGUAGE_SYSTEM, isPluginUiLanguage, type UiLanguage } from './ui-language'
 
-export const SUPPORTED_UI_LOCALES = [
-  'en',
-  'zh',
-  'zh-Hant',
-  'ko',
-  'ja',
-  'es',
-  'fr',
-  'pt',
-  'ru',
-  'tr',
-  'de'
-] as const
+export const SUPPORTED_UI_LOCALES = ['en', 'zh'] as const
 export type SupportedUiLocale = (typeof SUPPORTED_UI_LOCALES)[number]
 
 export const DEFAULT_UI_LOCALE: SupportedUiLocale = 'en'
@@ -54,18 +42,10 @@ export type UiLocaleParts = {
 }
 
 // Takes parsed subtags so runtimes without Intl.Locale (Hermes) share the same mapping.
-export function matchUiLocaleParts({
-  language,
-  script,
-  region
-}: UiLocaleParts): SupportedUiLocale | null {
+export function matchUiLocaleParts({ language }: UiLocaleParts): SupportedUiLocale | null {
   const base = language.toLowerCase()
   if (base === 'zh') {
-    if (script) {
-      const scriptName = script.toLowerCase()
-      return scriptName === 'hans' ? 'zh' : scriptName === 'hant' ? 'zh-Hant' : null
-    }
-    return ['TW', 'HK', 'MO'].includes(region?.toUpperCase() ?? '') ? 'zh-Hant' : 'zh'
+    return 'zh'
   }
   return SUPPORTED_UI_LOCALES.find((supported) => supported === base) ?? null
 }
@@ -122,6 +102,10 @@ export function resolveUiLocale(
 ): string {
   if (isPluginUiLanguage(language)) {
     return language
+  }
+  // Legacy traditional-Chinese preference falls back to the sole shipped Chinese catalog.
+  if (language === 'zh-Hant') {
+    return 'zh'
   }
   // Built-in UI language values are their own locale codes; only 'system' needs detection.
   return (

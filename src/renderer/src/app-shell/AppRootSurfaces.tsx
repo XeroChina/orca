@@ -10,12 +10,7 @@ import { CrashReportDialog } from '../components/crash-report/CrashReportDialog'
 import { MarkdownTemplatePicker } from '../components/editor/markdown/documents/MarkdownTemplatePicker'
 import RecentTabSwitcher from '../components/tab-bar/recent-switcher/RecentTabSwitcher'
 import { SkillFreshnessUpdateDialogHost } from '../components/skills/freshness/SkillFreshnessUpdateDialogHost'
-import {
-  SecondaryStarNagRunObserver,
-  StarNagAgentValueMomentObserver
-} from '../components/star-nag/StarNagAgentValueMomentObserver'
 import { McpStaleTerminalsStartupOffer } from '../components/settings/mcp-servers/McpStaleTerminalsStartupOffer'
-import { LanguagePackDiscoveryHost } from '../components/languages/LanguagePackDiscoveryHost'
 import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialogHost'
 import { TelemetryFirstLaunchSurface } from '../components/onboarding/telemetry/TelemetryFirstLaunchSurface'
 import { ZoomOverlay } from './chrome/ZoomOverlay'
@@ -58,8 +53,6 @@ import {
   DeleteWorktreeDialog,
   DiagramViewerModal,
   DictationController,
-  FeatureTipsModal,
-  FeatureWallModal,
   FloatingTerminalPanel,
   NativeChatAccountUsageDialog,
   NativeChatResumeToasts,
@@ -232,16 +225,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             <SetupGuideModal />
           </ModalBoundary>
         ) : null}
-        {mountedLazyModalIds.has('feature-wall') ? (
-          <ModalBoundary boundaryId="modal.feature-wall" resetKey={activeModal === 'feature-wall'}>
-            <FeatureWallModal />
-          </ModalBoundary>
-        ) : null}
-        {mountedLazyModalIds.has('feature-tips') ? (
-          <ModalBoundary boundaryId="modal.feature-tips" resetKey={activeModal === 'feature-tips'}>
-            <FeatureTipsModal />
-          </ModalBoundary>
-        ) : null}
       </Suspense>
       {mountedLazyModalIds.has('worktree-palette') ? (
         <ModalBoundary
@@ -275,8 +258,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
       <AppNotificationCards
         activeView={activeView}
         shouldMountUpdateCard={shouldMountUpdateCard}
-        chatUiHereCornerCardOpen={onboardingGate.chatUiHereCornerCardOpen}
-        onChatUiHereCornerCardClose={() => onboardingGate.setChatUiHereCornerCardOpen(false)}
         onboardingClosedAt={onboardingGate.onboarding?.closedAt}
       />
       <OverlayBoundary boundaryId="overlay.native-chat-resume-on-restart" resetKey={activeView}>
@@ -288,15 +269,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
         </LazyBackgroundService>
         <McpStaleTerminalsStartupOffer />
       </OverlayBoundary>
-      {isSecondaryAppWindow() ? (
-        <SecondaryStarNagRunObserver />
-      ) : (
-        <StarNagAgentValueMomentObserver />
-      )}
-      <LanguagePackDiscoveryHost
-        onboardingKnown={onboardingGate.onboarding !== null}
-        onboardingVisible={onboardingGate.shouldRender}
-      />
       <PluginInstallTrustDialogHost />
       <WslMoveTypingLockDialog />
       {/* Mount once per session; the internal gate selects pre-telemetry users. */}

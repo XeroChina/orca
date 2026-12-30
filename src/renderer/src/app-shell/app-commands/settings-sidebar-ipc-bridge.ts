@@ -160,11 +160,8 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
     )
   )
 
-  unsubs.push(
-    window.api.ui.onOpenFeatureTour(() => {
-      useAppStore.getState().openModal('feature-wall', { source: 'help_menu' })
-    })
-  )
+  // Custom build: the Explore Orca feature-tour promo is disabled.
+  unsubs.push(window.api.ui.onOpenFeatureTour(() => {}))
 
   // Why: View > Appearance toggles settings in main and broadcasts; merge into the store for an immediate re-render.
   unsubs.push(

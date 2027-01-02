@@ -172,7 +172,8 @@ export function patchPackagedProcessPath(): void {
         join(home, '.opencode/bin'),
         join(home, '.vite-plus/bin'),
         join(home, '.grok/bin'),
-        join(home, '.minimax-code/bin')
+        join(home, '.minimax-code/bin'),
+        join(home, '.kimi-code/bin')
       )
     }
 
@@ -254,6 +255,9 @@ export function configureDevUserDataPath(isDev: boolean): void {
       app.setPath('crashDumps', crashDumpsDir)
       process.env.ORCA_PORTABLE = '1'
       process.env.ORCA_PORTABLE_ROOT = portableRoot
+      // Portable/custom build: telemetry stays off regardless of the fresh-install default (optedIn: true).
+      // Env consent override beats stored/team settings, so no usage data is sent and no opt-in banner appears.
+      process.env.ORCA_TELEMETRY_DISABLED = '1'
     }
     return
   }

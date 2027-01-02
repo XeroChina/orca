@@ -9,7 +9,7 @@ import {
   UI_ZOOM_PERCENT_MAX,
   UI_ZOOM_PERCENT_MIN,
   zoomLevelToPercent
-} from '../../../../../shared/app-lifecycle/windows/ui-zoom-level'
+} from '#shared/app-lifecycle/windows/ui-zoom-level'
 import { useTranslate } from '@/i18n/use-translate'
 
 export function UIZoomControl(): React.JSX.Element {

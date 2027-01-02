@@ -2,7 +2,8 @@ import { ModalBoundary, OverlayBoundary } from './root-surfaces/app-root-surface
 import { LazyBackgroundService } from './LazyBackgroundService'
 import { OnboardingLanguageLoading } from '../components/onboarding/OnboardingLanguageLoading'
 import { useLanguageReadiness } from '../i18n/language-readiness'
-import { memo, Suspense } from 'react'
+import { memo, Suspense, useCallback, useEffect, useState } from 'react'
+import { listenForDictationSetup } from '../components/dictation/dictation-control-events'
 import { createPortal } from 'react-dom'
 import { useTranslate } from '@/i18n/use-translate'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
@@ -12,7 +13,7 @@ import RecentTabSwitcher from '../components/tab-bar/recent-switcher/RecentTabSw
 import { SkillFreshnessUpdateDialogHost } from '../components/skills/freshness/SkillFreshnessUpdateDialogHost'
 import { McpStaleTerminalsStartupOffer } from '../components/settings/mcp-servers/McpStaleTerminalsStartupOffer'
 import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialogHost'
-import { TelemetryFirstLaunchSurface } from '../components/onboarding/telemetry/TelemetryFirstLaunchSurface'
+import { isPairedWebClientWindow } from './chrome/desktop-window-chrome'
 import { ZoomOverlay } from './chrome/ZoomOverlay'
 import { HistorySwipeIndicator } from './chrome/HistorySwipeIndicator'
 import { WindowDropSurfaces } from './WindowDropSurfaces'
@@ -23,6 +24,7 @@ import { WslMoveTypingLockDialog } from '../components/wsl-move/WslMoveTypingLoc
 import { AgentCliUpdateFailedDialogHost } from '../components/agent-cli-update/AgentCliUpdateFailedDialogHost'
 import { AgentHookNotices } from '../components/agent-hooks/AgentHookNotices'
 import { OrcaYamlTrustDialogHost } from '../components/sidebar/workspace-creation/hook-trust/OrcaYamlTrustDialogHost'
+import { HookQuestionOverComposer } from '../components/sidebar/workspace-creation/hook-trust/HookQuestionOverComposer'
 import { MacosUpdateRequirementHost } from '../components/macos-update-requirement/MacosUpdateRequirementHost'
 import { shouldRenderPetOverlay } from '../components/pet/pet-overlay-visibility'
 import {
@@ -56,6 +58,7 @@ import {
   FloatingTerminalPanel,
   NativeChatAccountUsageDialog,
   NativeChatResumeToasts,
+  MoveTabToWorkspaceDialog,
   NodeDistMirrorDialog,
   NonGitFolderDialog,
   OnboardingFlow,
@@ -91,8 +94,15 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
   const shouldMountDictation = useAppStore(
     (s) => surfaceSettings.selectAppRootSurfaceVoiceEnabled(s) || s.dictationState !== 'idle'
   )
+  const [firstRun, setFirstRun] = useState(false)
+  const finishFirstRun = useCallback(() => setFirstRun(false), [])
+  useEffect(() => {
+    if (!shouldMountDictation && !firstRun && !isPairedWebClientWindow()) {
+      return listenForDictationSetup(() => setFirstRun(true))
+    }
+    return undefined
+  }, [shouldMountDictation, firstRun])
   const petEnabled = useAppStore(surfaceSettings.selectAppRootSurfacePetEnabled)
-  const telemetryOptedIn = useAppStore(surfaceSettings.selectAppRootSurfaceTelemetryOptedIn)
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const supportsStatusBar = useWindowSupportsStatusBar()
   const persistedUIReady = useAppStoreKey('persistedUIReady')
@@ -191,6 +201,11 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             <NodeDistMirrorDialog />
           </ModalBoundary>
         ) : null}
+        {activeModal === 'move-tab-to-workspace' ? (
+          <ModalBoundary boundaryId="modal.move-tab-to-workspace" resetKey>
+            <MoveTabToWorkspaceDialog />
+          </ModalBoundary>
+        ) : null}
         <AgentCliUpdateFailedDialogHost />
         <AgentHookNotices />
         {/* The viewer must outlive the virtualized chat row that opened it. */}
@@ -271,10 +286,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
       </OverlayBoundary>
       <PluginInstallTrustDialogHost />
       <WslMoveTypingLockDialog />
-      {/* Mount once per session; the internal gate selects pre-telemetry users. */}
-      <OverlayBoundary boundaryId="overlay.telemetry-first-launch" resetKey={telemetryOptedIn}>
-        <TelemetryFirstLaunchSurface />
-      </OverlayBoundary>
+      {/* Custom build: telemetry is forced off in portable mode; no first-launch opt-in banner is mounted. */}
       <OverlayBoundary boundaryId="overlay.zoom" resetKey={activeView}>
         <ZoomOverlay />
       </OverlayBoundary>
@@ -301,6 +313,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
           </ModalBoundary>
         ) : null}
         <OrcaYamlTrustDialogHost />
+        <HookQuestionOverComposer />
       </Suspense>
       {hasSshCredentialRequest ? (
         <Suspense fallback={null}>
@@ -350,10 +363,10 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             document.body
           )
         : null}
-      {shouldMountDictation && (
+      {(shouldMountDictation || firstRun) && (
         <Suspense fallback={null}>
           <OverlayBoundary boundaryId="overlay.dictation" resetKey={activeView}>
-            <DictationController />
+            <DictationController onFirstRunEnd={firstRun ? finishFirstRun : undefined} />
           </OverlayBoundary>
         </Suspense>
       )}

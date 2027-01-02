@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { onOnboardingReopened } from '../../components/onboarding/show-onboarding-event'
 import { shouldShowOnboarding } from '../../components/onboarding/should-show-onboarding'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
-import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
+import type { OnboardingState } from '#shared/onboarding/onboarding-state-types'
 import { appStoreActions } from '@/store/actions'
 import { selectOnboardingSettled } from '@/store/onboarding/onboarding-settled-gate'
 
